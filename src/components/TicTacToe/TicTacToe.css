@@ -46,5 +46,6 @@
   margin: 50px 50px;
 }
 .title img {
-  padding: 20px;
+  padding: 20px 20;
+  height: 50px;
 }

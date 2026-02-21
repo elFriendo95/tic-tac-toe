@@ -7,6 +7,26 @@ const TicTacToe = () => {
   let [count, setCount] = useState(0);
   let [lock, setLock] = useState(false);
   let titleRef = useRef(null);
+  let box1Ref = useRef(null);
+  let box2Ref = useRef(null);
+  let box3Ref = useRef(null);
+  let box4Ref = useRef(null);
+  let box5Ref = useRef(null);
+  let box6Ref = useRef(null);
+  let box7Ref = useRef(null);
+  let box8Ref = useRef(null);
+  let box9Ref = useRef(null);
+  let box_array = [
+    box1Ref,
+    box2Ref,
+    box3Ref,
+    box4Ref,
+    box5Ref,
+    box6Ref,
+    box7Ref,
+    box8Ref,
+    box9Ref,
+  ];
   const toggle = (e, num) => {
     if (lock) {
       return 0;
@@ -51,6 +71,14 @@ const TicTacToe = () => {
       titleRef.current.innerHTML = `Congratulations: <img src=${circle_icon}/> Wins`;
     }
   };
+  const reset = () => {
+    setLock(false);
+    data = ["", "", "", "", "", "", "", "", ""];
+    titleRef.current.innerHTML = "Tic Tac Toe Game In <span> React </span>";
+    box_array.map((e) => {
+      e.current.innerHTML = "";
+    });
+  };
   return (
     <div className="container">
       <h1 className="title" ref={titleRef}>
@@ -60,17 +88,20 @@ const TicTacToe = () => {
         <div className="row1">
           <div
             className="boxes"
+            ref={box1Ref}
             onClick={(e) => {
               toggle(e, 0);
             }}
           ></div>
           <div
+            ref={box2Ref}
             className="boxes"
             onClick={(e) => {
               toggle(e, 1);
             }}
           ></div>
           <div
+            ref={box3Ref}
             className="boxes"
             onClick={(e) => {
               toggle(e, 2);
@@ -79,18 +110,21 @@ const TicTacToe = () => {
         </div>
         <div className="row2">
           <div
+            ref={box4Ref}
             className="boxes"
             onClick={(e) => {
               toggle(e, 3);
             }}
           ></div>
           <div
+            ref={box5Ref}
             className="boxes"
             onClick={(e) => {
               toggle(e, 4);
             }}
           ></div>
           <div
+            ref={box6Ref}
             className="boxes"
             onClick={(e) => {
               toggle(e, 5);
@@ -99,18 +133,21 @@ const TicTacToe = () => {
         </div>
         <div className="row3">
           <div
+            ref={box7Ref}
             className="boxes"
             onClick={(e) => {
               toggle(e, 6);
             }}
           ></div>
           <div
+            ref={box8Ref}
             className="boxes"
             onClick={(e) => {
               toggle(e, 7);
             }}
           ></div>
           <div
+            ref={box9Ref}
             className="boxes"
             onClick={(e) => {
               toggle(e, 8);
@@ -118,7 +155,14 @@ const TicTacToe = () => {
           ></div>
         </div>
       </div>
-      <button className="reset">Reset</button>
+      <button
+        className="reset"
+        onClick={() => {
+          reset();
+        }}
+      >
+        Reset
+      </button>
     </div>
   );
 };
